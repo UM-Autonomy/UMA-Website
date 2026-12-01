@@ -6,6 +6,9 @@ roles:
   2026:
     leadership: AI Lead
     ai: AI Lead
-image_path: /images/headshots/JackBacarra26.webp
+  2027:
+    leadership: Software Lead
+    ai: Software Lead
+image_path: /images/headshots/JackBacarra27.webp
 g_year: Winter 2027
 ---

@@ -6,6 +6,8 @@ roles:
   2026:
     leadership: Advanced Capabilities Lead
     act: Advanced Capabilities Lead
-image_path: /images/headshots/AriannaPonce26.webp
+  2027:
+    hulls-and-systems: Mechanical Member
+image_path: /images/headshots/AriannaPonce27.webp
 g_year: Winter 2028
 ---

@@ -1,0 +1,74 @@
+---
+title: The Team
+description: Get to know the UMA team members!
+image: /images/ai_team.webp
+---
+
+
+<section class="hero" style="background-image: url({% include relative-src.html src=page.image %})">
+	<div class="inner-hero text-container">
+		<div class="hero-text-container">
+			<h1 class="editable">The Team</h1>
+			<p class="subtext editable">Get to know our talented members from 2026-27!</p>
+		</div>
+	</div>
+</section>
+
+{% assign year = 2027 %}
+{% assign people = site.team_members | sort: "name", "last" %}
+{% for team in site.teams %}
+{% comment %} No Advanced Capabilities section in 2026-27 (ACT folded into Mechanical). {% endcomment %}
+{% if team.name == "act" %}{% continue %}{% endif %}
+{% assign modidx = forloop.index | modulo: 2 %}
+<section class="pad lg:flex items-start px-8 xl:px-16 print:p-0 {% if modidx == 1 %} text-blue{% else %} bg-blue text-maize{% endif %}">
+	<div class="lg:sticky lg:w-[35%] top-[75px] flex-shrink-0 break-inside-avoid teams-content">
+		{{team.content}}
+	</div>
+	<div class="flex-grow">
+		<ul class="staff">
+			{% comment %} Order: co-presidents (0), other leads (1), members (2); A–Z by name within each. {% endcomment %}
+			{% for rank in (0..2) %}
+			{% for person in people %}
+			{% assign role = person.roles[year][team.name] %}
+			{% if role %}
+			{% if role contains "President" %}{% assign person_rank = 0 %}
+			{% elsif role contains "Lead" or role contains "Chief" or role contains "Officer" %}{% assign person_rank = 1 %}
+			{% else %}{% assign person_rank = 2 %}{% endif %}
+			{% if person_rank == rank %}
+			<li class="break-inside-avoid">
+				<img class="square-image team-image p-1 {% if modidx == 1 %}bg-blue{% else %}bg-maize{% endif %}" src="{% include relative-src.html src=person.image_path %}"
+					alt="{{ person.name }}">
+				<div class="name">{{ person.name }}</div>
+				<div class="position">{{ role }}</div>
+				<div class="link">
+					<a href="{{ person.contact }}" target="_blank">
+						{{ person.contact_type }}
+					</a>
+				</div>
+				{% if person.g_year %}
+				<div class="g_year">Graduating {{ person.g_year }} </div>
+				{% endif %}
+			</li>
+			{% endif %}
+			{% endif %}
+			{% endfor %}
+			{% endfor %}
+		</ul>
+	</div>
+</section>
+{% endfor %}
+
+
+<style type="text/tailwindcss">
+	.teams-content h2 {
+		@apply text-5xl font-black uppercase lg:text-right mb-4;
+		font-family: "Inter", "Open Sans", "Lato", sans-serif;
+	}
+	.teams-content h3 {
+		@apply text-2xl font-semibold mt-3 mb-1;
+		font-family: "Inter", "Open Sans", "Lato", sans-serif;
+	}
+	.teams-content p {
+		@apply mb-3 md:text-justify;
+	}
+</style>

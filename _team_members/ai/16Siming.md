@@ -9,8 +9,10 @@ roles:
   2026:
     leadership: Computer Vision Lead
     ai: Computer Vision Lead
-image_path: /images/headshots/SimingTang26.webp
+  2027:
+    leadership: Co-President
+image_path: /images/headshots/SimingTang27.webp
 contact: https://www.linkedin.com/in/siming-tang-068746290/
 contact_type: LinkedIn
-g_year: Winter 2027
+g_year: Winter 2026
 ---

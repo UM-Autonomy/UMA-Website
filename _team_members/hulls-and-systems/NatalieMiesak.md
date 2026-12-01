@@ -6,6 +6,8 @@ roles:
   2026:
     leadership: Chief Naval Architect
     hulls-and-systems: Chief Naval Architect
-image_path: /images/headshots/NatalieMiesak26.webp
+  2027:
+    leadership: Co-President
+image_path: /images/headshots/NatalieMiesak27.webp
 g_year: Winter 2027
 ---

@@ -3,6 +3,8 @@ name: Bidhan Karki
 roles:
   2026:
     ai: Navigation and Controls 
-image_path: /images/headshots/BidhanKarki26.webp
+  2027:
+    ai: Navigation and Controls Member
+image_path: /images/headshots/BidhanKarki27.webp
 g_year: Winter 2028
 ---
