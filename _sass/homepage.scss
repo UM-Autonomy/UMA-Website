@@ -156,6 +156,9 @@ $join-selector: "#join:target";
     display: flex;
     flex-wrap: wrap;
     overflow: hidden;
+    // Row count follows the screen's shape (not just its width) so the 13 photos fill every row
+    // without repeating: 1 row on ultrawide, 2 on laptops/desktops, 3 on tablets, 4 on phones.
+    // Thresholds were measured in a browser; re-check them if photos are added or removed.
     img {
       object-fit: cover;
       height: 50%;
@@ -163,13 +166,24 @@ $join-selector: "#join:target";
       background-repeat: no-repeat;
       background-size: cover;
       background-position: center;
-      @media (max-width: 1300px) {
+      @media (min-aspect-ratio: 21 / 10) {
+        height: 100%;
+      }
+      @media (max-aspect-ratio: 19 / 20) {
         height: calc(100% / 3);
       }
-      @media (max-width: 700px) {
+      @media (max-aspect-ratio: 3 / 5), (max-aspect-ratio: 7 / 10) and (max-height: 600px) {
         height: 25%;
       }
+      // Grow in proportion to each photo's shape, so leftover row space widens every photo by the
+      // same factor (equal cropping) instead of stretching the narrow portrait photos the most.
       flex-grow: 1;
+      &.wide {
+        flex-grow: 1.333;
+      }
+      &.tall {
+        flex-grow: 0.75;
+      }
     }
   }
   .competition-highlight {

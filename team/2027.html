@@ -22,18 +22,34 @@ image: /images/teampic27.webp
 {% assign modidx = forloop.index | modulo: 2 %}
 <section class="pad lg:flex items-start px-8 xl:px-16 print:p-0 {% if modidx == 1 %} text-blue{% else %} bg-blue text-maize{% endif %}">
 	<div class="lg:sticky lg:w-[35%] top-[75px] flex-shrink-0 break-inside-avoid teams-content">
-		{{team.content}}
+		{% comment %} The subteam was renamed for 2026-27; older season pages keep "Artificial Intelligence". {% endcomment %}
+		{{ team.content | replace: ">Artificial Intelligence</h2>", ">Software</h2>" }}
 	</div>
 	<div class="flex-grow">
 		<ul class="staff">
-			{% comment %} Order: co-presidents (0), other leads (1), members (2); A–Z by name within each. {% endcomment %}
-			{% for rank in (0..2) %}
+			{% comment %}
+			Order within each section: the titles listed below, in this order; then any other lead/officer
+			titles; then members. A–Z by name within each group.
+			{% endcomment %}
+			{% case team.name %}
+			{% when "leadership" %}{% assign order = "President|Software Lead|Task Planning Lead|Computer Vision Lead|Navigation and Controls Lead|Mechanical Lead|ACT Lead|Chief Naval Architect|Electrical Lead|Business Lead" | split: "|" %}
+			{% when "ai" %}{% assign order = "Software Lead|Task Planning Lead|Computer Vision Lead|Navigation and Controls Lead" | split: "|" %}
+			{% when "hulls-and-systems" %}{% assign order = "Mechanical Lead|ACT Lead|Chief Naval Architect" | split: "|" %}
+			{% else %}{% assign order = "Lead" | split: "|" %}
+			{% endcase %}
+			{% assign other_leads_rank = order.size %}
+			{% assign members_rank = order.size | plus: 1 %}
+			{% for rank in (0..members_rank) %}
 			{% for person in people %}
 			{% assign role = person.roles[year][team.name] %}
 			{% if role %}
-			{% if role contains "President" %}{% assign person_rank = 0 %}
-			{% elsif role contains "Lead" or role contains "Chief" or role contains "Officer" %}{% assign person_rank = 1 %}
-			{% else %}{% assign person_rank = 2 %}{% endif %}
+			{% assign person_rank = members_rank %}
+			{% for title in order %}
+			{% if role contains title %}{% assign person_rank = forloop.index0 %}{% break %}{% endif %}
+			{% endfor %}
+			{% if person_rank == members_rank %}
+			{% if role contains "Lead" or role contains "Chief" or role contains "Officer" or role contains "President" %}{% assign person_rank = other_leads_rank %}{% endif %}
+			{% endif %}
 			{% if person_rank == rank %}
 			<li class="break-inside-avoid">
 				<img class="square-image team-image p-1 {% if modidx == 1 %}bg-blue{% else %}bg-maize{% endif %}" src="{% include relative-src.html src=person.image_path %}"
